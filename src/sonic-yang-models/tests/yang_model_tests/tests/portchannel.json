@@ -9,6 +9,32 @@
         "desc": "Configure PortChannel with greater than maximum valid value of min-links.",
         "eStrKey": "Range"
     },
+    "PORT_CHANNEL_STATIC_LAG_TYPE": {
+        "desc": "Configure a static (manual, non-LACP) PortChannel with max_members."
+    },
+    "PORT_CHANNEL_LACP_MODE_AND_PRIORITY": {
+        "desc": "Configure a PortChannel with lacp_mode, system_priority and max_members."
+    },
+    "PORT_CHANNEL_INVALID_LAG_TYPE": {
+        "desc": "INCORRECT VALUE OF LAG_TYPE IN PORT_CHANNEL TABLE.",
+        "eStrKey": "InvalidValue"
+    },
+    "PORT_CHANNEL_INVALID_LACP_MODE": {
+        "desc": "INCORRECT VALUE OF LACP_MODE IN PORT_CHANNEL TABLE.",
+        "eStrKey": "InvalidValue"
+    },
+    "PORT_CHANNEL_OUT_OF_RANGE_MAX_MEMBERS": {
+        "desc": "Configure PortChannel with greater than maximum valid value of max_members.",
+        "eStrKey": "Range"
+    },
+    "PORT_CHANNEL_INVALID_SYSTEM_PRIORITY": {
+        "desc": "Configure PortChannel with out-of-type value of system_priority.",
+        "eStrKey": "Bounds"
+    },
+    "PORTCHANNEL_MEMBER_INVALID_PORT_PRIORITY": {
+        "desc": "Configure PortChannel member with out-of-range port_priority.",
+        "eStrKey": "Range"
+    },
     "PORT_CHANNEL_WRONG_PATTERN": {
         "desc": "INCORRECT PORTCHANNEL_NAME IN PORT_CHANNEL TABLE.",
         "eStrKey" : "Pattern",

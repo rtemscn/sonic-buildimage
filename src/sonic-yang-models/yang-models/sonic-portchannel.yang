@@ -24,6 +24,11 @@ module sonic-portchannel {
 
     description "Link Aggregation Group (LAG/PortChannel) configuration using LACP";
 
+    revision 2026-11-30 {
+        description "Add lag_type, lacp_mode, system_priority and max_members to PORTCHANNEL,
+                    and port_priority to PORTCHANNEL_MEMBER";
+    }
+
     revision 2021-06-13 {
         description "Change min-links valid range from 1-128 to 1-1024";
     }
@@ -123,6 +128,38 @@ module sonic-portchannel {
                     type stypes:boolean_type;
                 }
 
+                leaf lag_type {
+                    description "LAG type: lacp (default, LACP negotiated) or static
+                                (manual bundling without LACP)";
+                    type enumeration {
+                        enum lacp;
+                        enum static;
+                    }
+                }
+
+                leaf lacp_mode {
+                    description "LACP actor mode: active or passive; only valid
+                                when lag_type is lacp";
+                    type enumeration {
+                        enum active;
+                        enum passive;
+                    }
+                }
+
+                leaf system_priority {
+                    description "LACP system priority (0-65535); lower value takes
+                                precedence in LACP partner selection";
+                    type uint16;
+                }
+
+                leaf max_members {
+                    description "Maximum number of member ports allowed for this
+                                PortChannel (1-64)";
+                    type uint16 {
+                        range 1..64;
+                    }
+                }
+
             } /* end of list PORTCHANNEL_LIST */
 
         } /* end of container PORTCHANNEL */
@@ -149,6 +186,14 @@ module sonic-portchannel {
                     /* key elements are mandatory by default */
                     type leafref {
                         path /port:sonic-port/port:PORT/port:PORT_LIST/port:name;
+                    }
+                }
+
+                leaf port_priority {
+                    description "LACP port priority for this member (1-255); only
+                                valid when the PortChannel lag_type is lacp";
+                    type uint8 {
+                        range 1..255;
                     }
                 }
             } /* end of list PORTCHANNEL_MEMBER_LIST */
