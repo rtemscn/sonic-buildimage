@@ -1,0 +1,86 @@
+{
+    "INBAND_DHCP_TEST": {
+        "sonic-port:sonic-port": {
+            "sonic-port:PORT": {
+                "PORT_LIST": [
+                    {
+                        "admin_status": "up",
+                        "alias": "Ethernet0",
+                        "description": "Ethernet0",
+                        "lanes": "65",
+                        "mtu": 9000,
+                        "name": "Ethernet0",
+                        "speed": 25000,
+                        "mode": "routed"
+                    }
+                ]
+            }
+        },
+        "sonic-inband-dhcp:sonic-inband-dhcp": {
+            "sonic-inband-dhcp:INBAND_DHCP": {
+                "INBAND_DHCP_LIST": [
+                    {
+                        "name": "Ethernet0",
+                        "enabled": "true"
+                    }
+                ]
+            }
+        }
+    },
+    "INBAND_DHCP_TEST_ON_NON_EXIST_PORT": {
+        "sonic-port:sonic-port": {
+            "sonic-port:PORT": {
+                "PORT_LIST": [
+                    {
+                        "admin_status": "up",
+                        "alias": "Ethernet0",
+                        "description": "Ethernet0",
+                        "lanes": "65",
+                        "mtu": 9000,
+                        "name": "Ethernet0",
+                        "speed": 25000,
+                        "mode": "routed"
+                    }
+                ]
+            }
+        },
+        "sonic-inband-dhcp:sonic-inband-dhcp": {
+            "sonic-inband-dhcp:INBAND_DHCP": {
+                "INBAND_DHCP_LIST": [
+                    {
+                        "name": "Ethernet99",
+                        "enabled": "true"
+                    }
+                ]
+            }
+        }
+    },
+    "INBAND_DHCP_INVALID_ENABLED": {
+        "sonic-port:sonic-port": {
+            "sonic-port:PORT": {
+                "PORT_LIST": [
+                    {
+                        "admin_status": "up",
+                        "alias": "Ethernet0",
+                        "description": "Ethernet0",
+                        "lanes": "65",
+                        "mtu": 9000,
+                        "name": "Ethernet0",
+                        "speed": 25000,
+                        "mode": "routed"
+                    }
+                ]
+            }
+        },
+        "sonic-inband-dhcp:sonic-inband-dhcp": {
+            "sonic-inband-dhcp:INBAND_DHCP": {
+                "INBAND_DHCP_LIST": [
+                    {
+                        "name": "Ethernet0",
+                        "enabled": "maybe"
+                    }
+                ]
+            }
+        }
+    }
+}

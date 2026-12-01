@@ -141,6 +141,7 @@ yang_files = [
     'sonic-hash.yang',
     'sonic-heartbeat.yang',
     'sonic-high-frequency-telemetry.yang',
+    'sonic-inband-dhcp.yang',
     'sonic-interface.yang',
     'sonic-kdump.yang',
     'sonic-kubernetes_master.yang',

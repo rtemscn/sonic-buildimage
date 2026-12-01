@@ -1,0 +1,62 @@
+###########################################################################
+# Purpose:      Used by dhclient-script (sourced from
+#               /etc/dhcp/dhclient-enter-hooks.d) to keep the dhclient
+#               lease of the day-2 in-band management data port in the
+#               INTERFACE table, so the router interface is programmed
+#               and the leased address is reachable (e.g. for SSH).
+#
+# The hook is a no-op for every interface without the INBAND_DHCP
+# enabled flag, including ZTP in-band ports, so it can coexist with the
+# ZTP in-band hook (inband-ztp-ip).
+###########################################################################
+
+IPprefix_by_netmask () {
+    c=0 x=0$( printf '%o' $( echo $1 | sed 's/\./ /g') )
+    while [ $x -gt 0 ]; do
+        cn="$((x%2))"
+        c=$(($c+$cn))
+        x=$(($x>>1))
+    done
+    echo /$c ;
+}
+
+inband_dhcp_interface_check() {
+    echo $1 | grep -q "Ethernet"
+    return $?
+}
+
+# Only act on data ports with the day-2 in-band DHCP client flag set
+inband_dhcp_flag_enabled() {
+    enabled=$(sonic-db-cli CONFIG_DB HGET "INBAND_DHCP|$1" "enabled" 2>/dev/null)
+    [ "$enabled" = "true" ]
+}
+
+# Marker so 'config interface ip add' accepts the lease on the enabled port
+export INBAND_DHCP_HOOK=1
+
+case $reason in
+    EXPIRE|FAIL|RELEASE|STOP)
+        if inband_dhcp_interface_check ${interface} && inband_dhcp_flag_enabled ${interface} ; then
+            if [ -n "$old_ip_address" ] && [ -n "$old_subnet_mask" ]; then
+                prefix=$(IPprefix_by_netmask "${old_subnet_mask}")
+                /usr/local/bin/config interface ip remove ${interface} ${old_ip_address}${prefix}
+            fi
+        fi
+        ;;
+    BOUND|RENEW|REBIND|REBOOT)
+        if inband_dhcp_interface_check ${interface} && inband_dhcp_flag_enabled ${interface} ; then
+            if [ -n "$new_ip_address" ] && [ -n "$new_subnet_mask" ]; then
+                if [ -n "$old_ip_address" ] && [ -n "$old_subnet_mask" ]; then
+                    prefix=$(IPprefix_by_netmask "${old_subnet_mask}")
+                    /usr/local/bin/config interface ip remove ${interface} ${old_ip_address}${prefix}
+                fi
+                prefix=$(IPprefix_by_netmask "${new_subnet_mask}")
+                if [ "${prefix}" != "/0" ]; then
+                    /usr/local/bin/config interface ip add ${interface} ${new_ip_address}${prefix}
+                fi
+            fi
+        fi
+        ;;
+esac
+
+unset INBAND_DHCP_HOOK

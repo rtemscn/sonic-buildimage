@@ -172,6 +172,25 @@ iface eth0 inet6 dhcp
 {% endif %}
 {% endif %}
 {% endif %}
+{# Day-2 in-band management DHCP client on a single data port.
+   Skip when the ZTP in-band flow is active (its per-port stanzas below cover
+   the ports already) to avoid duplicate 'iface' stanzas. #}
+{% set ztp_mode = ZTP.get('mode', {}) if ZTP is defined else {} %}
+{% set ztp_inband_ipv4 = (ZTP_DHCP_DISABLED is not defined)
+    and ztp_mode.get('profile') == 'active'
+    and ztp_mode.get('inband') == 'true'
+    and ztp_mode.get('ipv4') == 'true' %}
+{% if INBAND_DHCP is defined and not ztp_inband_ipv4 %}
+{% for port, inband_entry in INBAND_DHCP.items() %}
+{% if inband_entry.get('enabled') == 'true' %}
+
+# In-band management DHCP interface {{ port }}
+auto {{ port }}
+allow-hotplug {{ port }}
+iface {{ port }} inet dhcp
+{% endif %}
+{% endfor %}
+{% endif %}
 #
 source /etc/network/interfaces.d/*
 #
