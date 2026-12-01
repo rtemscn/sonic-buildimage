@@ -525,8 +525,14 @@ sudo cp -f $IMAGE_CONFIGS/systemd/journald.conf $FILESYSTEM_ROOT/etc/systemd/
 # Copy interfaces configuration files and templates
 sudo cp $IMAGE_CONFIGS/interfaces/interfaces-config.service $FILESYSTEM_ROOT_USR_LIB_SYSTEMD_SYSTEM
 sudo cp $IMAGE_CONFIGS/interfaces/interfaces-config.sh $FILESYSTEM_ROOT/usr/bin/
+sudo cp $IMAGE_CONFIGS/interfaces/interfaces-render.sh $FILESYSTEM_ROOT/usr/bin/
 sudo cp $IMAGE_CONFIGS/interfaces/*.j2 $FILESYSTEM_ROOT_USR_SHARE_SONIC_TEMPLATES/
 echo "interfaces-config.service" | sudo tee -a $GENERATED_SERVICE_FILE
+
+# Copy the day-2 in-band management DHCP client dhclient enter hook
+sudo mkdir -p $FILESYSTEM_ROOT/etc/dhcp/dhclient-enter-hooks.d
+sudo cp $IMAGE_CONFIGS/interfaces/inband-dhcp-ip $FILESYSTEM_ROOT/etc/dhcp/dhclient-enter-hooks.d/
+chmod 755 $FILESYSTEM_ROOT/etc/dhcp/dhclient-enter-hooks.d/inband-dhcp-ip
 
 # Copy CoPP configuration files and templates
 sudo cp $IMAGE_CONFIGS/copp/copp-config.service $FILESYSTEM_ROOT_USR_LIB_SYSTEMD_SYSTEM

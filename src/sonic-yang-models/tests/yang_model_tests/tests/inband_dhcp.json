@@ -1,0 +1,14 @@
+{
+    "INBAND_DHCP_TEST": {
+        "desc": "Enable in-band DHCP client on an existing port."
+    },
+    "INBAND_DHCP_TEST_ON_NON_EXIST_PORT": {
+        "desc": "Enable in-band DHCP client on a non existent port.",
+        "eStrKey": "LeafRef"
+    },
+    "INBAND_DHCP_INVALID_ENABLED": {
+        "desc": "INCORRECT VALUE OF ENABLED IN INBAND_DHCP TABLE.",
+        "eStrKey": "Pattern",
+        "eStr": ["false|true|False|True"]
+    }
+}

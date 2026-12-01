@@ -1,0 +1,53 @@
+module sonic-inband-dhcp {
+
+	yang-version 1.1;
+
+	namespace "http://github.com/sonic-net/sonic-inband-dhcp";
+	prefix inband;
+
+	import sonic-types {
+		prefix stypes;
+	}
+
+	import sonic-port {
+		prefix port;
+		revision-date 2019-07-01;
+	}
+
+	description "Day-2 in-band management DHCP client on a single data port";
+
+	revision 2026-12-01 {
+		description "Add SONiC in-band management DHCP client model";
+	}
+
+	container sonic-inband-dhcp {
+
+		container INBAND_DHCP {
+
+			description "In-band management DHCP client configuration table";
+
+			list INBAND_DHCP_LIST {
+
+				description "Configuration entry for a physical Ethernet port acting as in-band management DHCP client";
+
+				key "name";
+
+				leaf name {
+					description "Reference to a physical Ethernet port";
+					type leafref {
+						path /port:sonic-port/port:PORT/port:PORT_LIST/port:name;
+					}
+				}
+
+				leaf enabled {
+					description "Enable the in-band management DHCP client on the port";
+					type stypes:boolean_type;
+				}
+
+			} /* end of list INBAND_DHCP_LIST */
+
+		} /* end of container INBAND_DHCP */
+
+	} /* end of container sonic-inband-dhcp */
+
+} /* end of module sonic-inband-dhcp */
